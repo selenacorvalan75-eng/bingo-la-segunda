@@ -82,15 +82,22 @@ main{padding-block:24px 48px}
 .pt{display:grid;grid-template-columns:repeat(9,1fr);gap:2px}.pt i{aspect-ratio:1;border-radius:2px;background:var(--brand-subtle)}.pt .f{background:var(--brand)}
 #qr{width:min(440px,84vw,54vh);aspect-ratio:1;margin:20px auto;padding:16px;background:#fff;border-radius:16px;box-shadow:var(--sm);animation:callin .7s cubic-bezier(.2,1.5,.4,1)}#qr svg{display:block;width:100%;height:100%}
 #url{max-width:480px;display:block;margin:0 auto 12px;font-size:14px;text-overflow:ellipsis}
+#tag{background:#fff;color:#8f0422;padding:10px 20px;border-radius:28px;margin-inline:16px;text-align:center;text-wrap:balance}
+.sec2{font-weight:700;font-size:18px;color:var(--strong);margin-top:12px}#note{margin:24px 0 0;padding:12px 16px;border-radius:12px;background:var(--brand-subtle)}
+#how{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}#how>div:first-child{flex:1 1 320px}#lema{font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.25;color:var(--strong);margin-bottom:6px}
+.pod{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;width:260px;max-width:100%;margin:0 auto;text-align:center}.pod>div{display:grid;gap:4px;font-size:14px;line-height:20px}
+.pod b{color:var(--strong);overflow-wrap:anywhere}.pod i{font-style:normal;font-weight:700;display:grid;place-items:center;border-radius:8px 8px 0 0;transform-origin:bottom}
+.pod .p1 i{height:44px;font-size:20px;background:var(--border);color:var(--strong)}.pod .p2 i{height:84px;font-size:36px;background:var(--brand);color:#fff}.pod .p1 span{color:var(--muted)}.pod .p2 span{color:var(--strong);font-weight:700}
+dialog .pod{margin:20px auto 0;font-size:16px}dialog .pod .p1 i{animation:grow .5s .1s backwards ease-out}dialog .pod .p2 i{animation:grow .7s .45s backwards cubic-bezier(.2,1.5,.4,1)}@keyframes grow{from{transform:scaleY(0)}}
 </style>
 <div id="setup" hidden>
-<section id="s0"><div id="rain" aria-hidden="true"></div><h1 aria-label="Bingo La Segunda"><b aria-hidden="true" id="bing"></b><span aria-hidden="true">La Segunda</span></h1><button id="go" aria-label="Jugar"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M15 7.5v37a3 3 0 0 0 4.6 2.5l28-18.500a3 3 0 0 0 0-5L19.600 5A3 3 0 0 0 15 7.500z" fill="#e20039"/></svg></button><p aria-hidden="true">Jugar</p></section>
+<section id="s0"><div id="rain" aria-hidden="true"></div><h1 aria-label="Bingo La Segunda"><b aria-hidden="true" id="bing"></b><span aria-hidden="true">La Segunda</span></h1><button id="go" aria-label="Jugar"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M15 7.5v37a3 3 0 0 0 4.6 2.5l28-18.500a3 3 0 0 0 0-5L19.600 5A3 3 0 0 0 15 7.500z" fill="#e20039"/></svg></button><p aria-hidden="true">Jugar</p><p id="tag">El primero no gana. ¡Gana el segundo!</p></section>
 <section id="s1"><h2 tabindex="-1">¿Quiénes jugamos?</h2><form id="add"><input id="who1" aria-label="Nombre" placeholder="Nombre" autocomplete="off" enterkeyhint="done"><button>Agregar</button></form><p id="crewmsg" class="muted" aria-live="polite"></p><ul id="crew"></ul><div class="row"><button id="back">Volver</button><button id="deal" class="cta">Repartir cartones</button></div></section>
 <section id="s2"><h2 tabindex="-1">Repartiendo cartones…</h2><div id="deck" aria-hidden="true"><i></i><i></i><i></i></div><div id="fly"></div></section>
-<section id="s3"><h2 tabindex="-1">Escaneá y elegí tu nombre</h2><div id="qr"></div><input id="url" readonly aria-label="Link para jugar"><div class="row"><button id="copy">Copiar link</button><button id="begin" class="cta">Empezar a jugar</button></div></section>
+<section id="s3"><h2 tabindex="-1">Escaneá y elegí tu nombre</h2><p class="sec2">El primero no gana. ¡Gana el segundo!</p><div id="qr"></div><input id="url" readonly aria-label="Link para jugar"><div class="row"><button id="copy">Copiar link</button><button id="begin" class="cta">Empezar a jugar</button></div></section>
 </div>
 <main id="sala" class="wrap" hidden>
-<section id="modes" class="block"><h2>Cómo jugamos</h2><div class="seg" id="mode"></div><p id="rule"></p></section>
+<section id="modes" class="block"><h2>Cómo jugamos</h2><div class="seg" id="mode"></div><div id="how"><div><p id="lema">El primero no gana. ¡Gana el segundo!</p><p id="rule"></p></div><div id="how2"></div></div></section>
 <section id="stage">
 <style>
 .globe{width:max(230px,min(100%,400px,46vh))!important}#bowl{display:block;width:100%;aspect-ratio:400/516;color:var(--strong);outline-color:var(--surface);touch-action:pan-y;cursor:grab}
@@ -160,6 +167,7 @@ label{font-weight:600;font-size:14px;color:var(--strong);display:block;margin-bo
 <section id="play"><div class="row"><h2 id="myname"></h2><button id="swap">Cambiar nombre</button></div>
 <div class="card"><div hidden></div><div class="grid" id="mine"></div></div>
 <h2 id="mymsg" aria-live="polite" style="margin-bottom:16px"></h2><button id="clear">Borrar mis marcas</button></section>
+<p id="note" class="sec2">El primero no gana. ¡Gana el segundo!</p>
 <section id="nolink"><h2>Falta el link de la partida</h2><p style="margin:4px 0 16px">Pedile a quien conduce el bingo que te pase el link o te muestre el QR.</p><button id="host">Crear una partida</button></section>
 </main>
 
@@ -168,7 +176,7 @@ dialog{border:0;border-radius:16px;padding:32px;width:min(480px,calc(100% - 32px
 dialog::backdrop{background:#14181e99}
 dialog h2{font-size:40px;line-height:48px;color:light-dark(#e20039,#fff)}dialog p{font-size:20px;line-height:28px;margin:12px 0 24px;color:var(--strong)}
 </style>
-<dialog id="win" aria-labelledby="wt"><h2 id="wt"></h2><p id="wp"></p><button class="cta" id="wok">Seguimos</button></dialog>
+<dialog id="win" aria-labelledby="wt"><h2 id="wt"></h2><div id="wpod"></div><p id="wp"></p><button class="cta" id="wok">Seguimos</button></dialog>
 <canvas id="party" popover="manual" aria-hidden="true"></canvas>
 
 <script>
@@ -266,13 +274,13 @@ const memo={},card=k=>memo[k]??=(()=>{let x=k*7919+2027;const r=()=>{x=x+0x6D2B7
 const T={linea:c=>c.rows,esq:c=>[c.esq],bingo:c=>[c.all]};
 const L=['linea','Línea','first'],B=['bingo','Bingo','first'];
 const MODES={
+seg:['Gana el segundo','Quien completa primero no gana: el premio es para quien completa después. Vale para la línea y para el bingo. Si dos personas completan primero con la misma bolilla, comparten el premio.',[['linea','Línea','second'],['bingo','Bingo','second']]],
 trad:['Tradicional','Gana línea quien completa primero una fila de 5. Gana bingo quien completa primero los 15 números.',[L,B]],
 esq:['Cuatro esquinas','Se juega primero por las cuatro esquinas: el primer y el último número de la fila de arriba y de la de abajo. Después, bingo.',[['esq','Esquinas','first'],B]],
 rap:['Relámpago','Solo línea. Dura pocos minutos, así que da para jugar varias rondas con premios chicos.',[L]],
-ult:['Último en pie','Al revés: quien completa una línea queda afuera. Gana la última persona que siga jugando.',[['linea','Último en pie','last']]],
-seg:['Gana el segundo','El premio de línea y el de bingo son para quien completa después del primero.',[['linea','Línea','second'],['bingo','Bingo','second']]]};
+ult:['Último en pie','Al revés: quien completa una línea queda afuera. Gana la última persona que siga jugando.',[['linea','Último en pie','last']]]};
 const fresh=(names,mode)=>({names,mode,out:[],chain:[],ex:false});
-let s=fresh([],'trad'),guest=null;
+let s=fresh([],'seg'),guest=null;
 // el link lleva adentro el sorteo y los nombres, por eso no hace falta servidor
 const enc=g=>btoa(String.fromCharCode(...new TextEncoder().encode([g.seed,...g.names].join('\n')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const dec=t=>{try{const[a,...n]=new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split('\n');return/^\d{1,6}$/.test(a)&&n.length>1&&n.length<41?{seed:+a,names:n.map(x=>x.slice(0,24))}:null}catch{return null}};
@@ -293,9 +301,11 @@ const goals=()=>MODES[s.mode][2];
 const over=()=>goals().every(g=>result(g).win);
 const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const who=w=>join(w.map(x=>s.names[x.p]));
+// podio al revés: el escalón alto es el segundo
+const pod=(a,b)=>'<div class="pod"><div class="p1"><b>'+esc(a)+'</b><span>No gana</span><i>1°</i></div><div class="p2"><b>'+(b?esc(b):'¿Quién será?')+'</b><span>'+(b?'¡Gana! 🏆':'Se lleva el premio')+'</span><i>2°</i></div></div>';
 function draw(pop){
  const h=new Set(s.out),last=s.out.at(-1),M=MODES[s.mode],fin=over();
- $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.mode));$('rule').textContent=M[1];
+ $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.mode));$('rule').textContent=M[1];const sg=s.mode==='seg';$('lema').hidden=$('how2').hidden=$('tag').hidden=!sg;document.querySelector('#s3 .sec2').hidden=!sg;$('how2').innerHTML=pod('El primero','El segundo');
  $('call').innerHTML=last?'<span aria-hidden="true">'+EMO[last-1]+' </span><span class="sr">'+last+': </span>'+CALLS[last-1]:'¿Cartones listos?';
  $('prev5').innerHTML=s.out.slice(-6,-1).reverse().map((n,i)=>'<span class="mb'+(pop&&!i?' new':'')+'" style="--c:'+FX.col(n)+'">'+n+'</span>').join('');
  $('call').classList.remove('pop');if(pop){void $('call').offsetWidth;$('call').classList.add('pop')}
@@ -306,25 +316,32 @@ function draw(pop){
  $('goals').innerHTML=goals().map(g=>{const r=result(g);let t;
   if(r.win)t=`<strong>${r.win.length>1?'Empate: ':'¡Ganó '}${esc(who(r.win))}${r.win.length>1?', comparten el premio':'!'}</strong>`;
   else if(g[2]==='last')t=r.hits.length?`Afuera: ${esc(who(r.hits))}`:'Siguen todos en juego';
-  else t=r.first?`${esc(s.names[r.first.p])} completó primero, falta el segundo`:'Todavía nadie';
+  else t=r.first?`${esc(s.names[r.first.p])} completó primero y no gana. <strong>Gana quien complete ahora.</strong>`:g[2]==='second'?'Todavía nadie. Gana el segundo.':'Todavía nadie';
+  if(r.win&&r.first)t+=`<br>${esc(s.names[r.first.p])} completó primero y no gana.`;
   return`<div class="goal"><b>${g[1]}</b><span>${t}</span></div>`}).join('');
  $('hint').textContent='Se marcan solos.';$('team').textContent=join(s.names);
  const last_=goals()[0][2]==='last',R=goals().map(result),outs=last_?R[0].hits.map(x=>x.p):[],wins=R.flatMap(r=>r.win||[]).map(x=>x.p);
  $('cards').innerHTML=s.names.map((n,p)=>{const c=deck(s,p),f=c.all.filter(v=>!h.has(v)).length,w=wins.includes(p),o=!w&&outs.includes(p),nr=f===1&&!w&&!o&&!last_&&goals().some(g=>g[0]==='bingo');
-  return`<article class="card ${w?(pop?'win new':'win'):o?'out':nr?'near':''}"><div><span>${esc(n)}</span><span class="muted">${w?'Ganó':o?'Afuera':nr?'¡Falta 1!':'Faltan '+f}</span></div><div class="grid">${c.g.flat().map(v=>`<span class="${!v?'no':h.has(v)?(pop&&v===last?'on new':'on'):''}">${v||''}</span>`).join('')}</div></article>`}).join('');
+  return`<article class="card ${w?(pop?'win new':'win'):o?'out':nr?'near':''}"><div><span>${esc(n)}</span><span class="muted">${w?'Ganó':o?'Afuera':(R.some(r=>r.first&&r.first.p===p)?'Completó 1°, no gana. ':'')+(nr?'¡Falta 1!':f?'Faltan '+f:'')}</span></div><div class="grid">${c.g.flat().map(v=>`<span class="${!v?'no':h.has(v)?(pop&&v===last?'on new':'on'):''}">${v||''}</span>`).join('')}</div></article>`}).join('');
  $('chain').innerHTML=s.chain.map((n,i)=>`<li style="--i:${i}">${esc(n)} brinda por ${esc(s.chain[(i+1)%s.chain.length])}</li>`).join('');$('toast').disabled=s.names.length<2;
  if(fin)stop();save()}
 function stop(){clearInterval(timer);timer=0;$('auto').textContent='Automático';$('auto').setAttribute('aria-pressed',false)}
 function next(){
  if(busy||$('draw').disabled||$('win').open)return;
- const before=goals().map(g=>!!result(g).win),rest=Array.from({length:90},(_,i)=>i+1).filter(n=>!s.out.includes(n));
+ const before=goals().map(g=>!!result(g).win),had=goals().map(g=>!!result(g).first),rest=Array.from({length:90},(_,i)=>i+1).filter(n=>!s.out.includes(n));
  const n=rest[Math.floor(Math.random()*rest.length)];
  busy=true;$('draw').textContent='Girando…';$('call').textContent='¿Cuál será?';$('undo').disabled=false;
  FX.pull(n,()=>{busy=false;$('draw').textContent='Sacar bolilla';
  s.out.push(n);draw(true);
  const now=goals().map((g,i)=>[g,result(g).win,before[i]]).filter(x=>x[1]&&!x[2]);
+ const one=goals().map((g,i)=>[g,result(g),had[i]]).filter(x=>x[1].first&&!x[1].win&&!x[2])[0];$('wpod').innerHTML='';
+ if(one&&!now.length){stop();const n=s.names[one[1].first.p];$('wt').textContent='¡El primero no gana!';$('wpod').innerHTML=pod(n,'');
+  $('wp').textContent=n+' completó '+(one[0][0]==='bingo'?'el bingo':'la línea')+' antes que nadie. El premio es para quien complete después.';
+  $('wok').textContent='A buscar al segundo';setTimeout(()=>{if(!$('win').open&&!$('sala').hidden)$('win').showModal()},1300)}
  if(now.length){stop();$('wt').textContent=now.map(([g])=>g[0]==='esq'?'¡Cuatro esquinas!':g[2]==='last'?'¡Último en pie!':'¡'+g[1]+'!').join(' ');
   $('wp').textContent=[...new Set(now.map(([,w])=>who(w)+(w.length>1?' comparten el premio':'')))].join('. ');
+  const q=now.map(([g])=>result(g)).find(r=>r.first);if(q){$('wpod').innerHTML=pod(s.names[q.first.p],who(q.win));$('wp').textContent='Ganó '+who(q.win)+' por completar en segundo lugar'+(q.win.length>1?', y comparten el premio.':'.')}
+  if(one)$('wp').textContent+=' Además, '+s.names[one[1].first.p]+' completó primero el bingo y no gana.';
   $('wok').textContent=over()?'Terminar':'Seguimos';setTimeout(()=>{if(!$('win').open&&!$('sala').hidden){$('win').showModal();party()}},1300)}})}
 $('mode').innerHTML=Object.entries(MODES).map(([k,m])=>`<button data-m="${k}">${m[0]}</button>`).join('');
 $('mode').onclick=e=>{const m=e.target.dataset.m;if(m){stop();cancel();s.mode=m;draw()}};
@@ -358,7 +375,7 @@ $('deal').onclick=()=>{s=fresh([...crew],s.mode);s.seed=1+Math.floor(Math.random
    c.firstChild.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(-14deg)',offset:.75},{transform:'none'}],{duration:650,delay:w+330,fill:'backwards',easing:'ease-out'})});
   t=1350+s.names.length*gap+2400;setTimeout(()=>{if(!$('s2').hidden)party()},t-1500)}
  wait=setTimeout(()=>{step(3);qr()},t)};
-const link=()=>location.href.split(/[?#]/)[0]+'#carton='+enc(s);
+const link=()=>location.href.split(/[?#]/)[0]+'#carton='+enc(s)+(s.mode==='seg'?'.2':'');
 let lib;function qr(){const u=link();$('url').value=u;$('copy').textContent='Copiar link';
  lib??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';e.integrity='sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k';e.crossOrigin='anonymous';e.onload=ok;e.onerror=no;document.head.append(e)});
  lib.then(()=>{const q=qrcode(0,'L');q.addData(u,'Byte');q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});$('qr').hidden=false}).catch(()=>{lib=null;$('qr').hidden=true;$('s3').firstChild.textContent='Pasales este link'})}
@@ -368,16 +385,17 @@ let rolling=0;$('toast').onclick=()=>{clearInterval(rolling);const c=$('chain');
  const end=()=>{clearInterval(rolling);s.chain=shuf(s.names);c.classList.add('go');draw()};if(!i)return end();
  rolling=setInterval(()=>{if(!i--)return end();c.innerHTML=shuf(s.names).map(n=>'<li>'+esc(n)+' brinda por…</li>').join('')},80)};
 const src=()=>guest||(s.on?s:null),mk=()=>{const id=enc(src());return id+':'+me.who[id]};
-function mine(hit){const g=src(),id=g&&enc(g),i=g?me.who[id]:null;$('nolink').hidden=!!g;$('pick').hidden=!g||i!=null;$('play').hidden=!g||i==null;if(!g)return;
+const sec=()=>guest?guest.sec:s.on&&s.mode==='seg';
+function mine(hit){$('note').hidden=!sec();const g=src(),id=g&&enc(g),i=g?me.who[id]:null;$('nolink').hidden=!!g;$('pick').hidden=!g||i!=null;$('play').hidden=!g||i==null;if(!g)return;
  if(i==null){$('who').innerHTML=g.names.map((n,p)=>'<button data-p="'+p+'" style="--i:'+p+'">'+esc(n)+'</button>').join('');return}
  const m=new Set(me.marks[mk()]||[]),c=deck(g,i),ok=a=>a.every(v=>m.has(v));$('myname').textContent=g.names[i];
  $('mine').innerHTML=c.g.flat().map((v,p)=>v?'<button data-n="'+v+'" style="--i:'+p+'" aria-pressed="'+m.has(v)+'" class="'+(m.has(v)?(v===hit?'on new':'on'):'')+'">'+v+'</button>':'<span class="no" style="--i:'+p+'"></span>').join('');
- $('mymsg').textContent=ok(c.all)?'¡Bingo! Cantalo fuerte.':c.rows.some(ok)?'¡Tenés línea!':ok(c.esq)?'¡Tenés las cuatro esquinas!':'Tocá cada número cuando lo canten.';saveMe()}
+ $('mymsg').textContent=ok(c.all)?(sec()?'¡Completaste el bingo! Cantalo: ganás si sos la segunda persona en completarlo.':'¡Bingo! Cantalo fuerte.'):c.rows.some(ok)?(sec()?'¡Completaste una línea! Cantala: ganás si sos la segunda persona en completarla.':'¡Tenés línea!'):sec()?'Tocá cada número cuando lo canten.':ok(c.esq)?'¡Tenés las cuatro esquinas!':'Tocá cada número cuando lo canten.';saveMe()}
 $('who').onclick=e=>{const p=e.target.dataset.p;if(p==null)return;me.who[enc(src())]=+p;const g=$('mine');g.classList.add('deal');setTimeout(()=>g.classList.remove('deal'),1500);mine();scrollTo(0,0);$('swap').focus({preventScroll:true})};
 $('swap').onclick=()=>{delete me.who[enc(src())];saveMe();mine()};
-$('mine').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;$('mine').classList.remove('deal');const k=mk(),m=new Set(me.marks[k]||[]),g=$('mymsg'),a=g.textContent;m.has(n)?m.delete(n):m.add(n);me.marks[k]=[...m];mine(n);g.classList.remove('new');if(m.has(n)&&g.textContent!==a&&g.textContent[0]==='¡'){void g.offsetWidth;g.classList.add('new');party()}$('mine').querySelector('[data-n="'+n+'"]').focus()};
+$('mine').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;$('mine').classList.remove('deal');const k=mk(),m=new Set(me.marks[k]||[]),g=$('mymsg'),a=g.textContent;m.has(n)?m.delete(n):m.add(n);me.marks[k]=[...m];mine(n);g.classList.remove('new');if(m.has(n)&&g.textContent!==a&&g.textContent[0]==='¡'){void g.offsetWidth;g.classList.add('new');if(!sec())party()}$('mine').querySelector('[data-n="'+n+'"]').focus()};
 $('clear').onclick=()=>{me.marks[mk()]=[];mine()};
-function view(){const h=location.hash,c=h.startsWith('#carton');guest=h.startsWith('#carton=')?dec(h.slice(8)):null;if(c){stop();if(cancel())draw()}
+function view(){const h=location.hash,c=h.startsWith('#carton');guest=h.startsWith('#carton=')?dec(h.slice(8).split('.')[0]):null;if(guest)guest.sec=h.endsWith('.2');if(c){stop();if(cancel())draw()}
  const set=!c&&(open||!s.on);$('setup').hidden=!set;$('sala').hidden=c||set;$('carton').hidden=!c;document.querySelector('.top').hidden=set;document.querySelector('.top .seg').hidden=!!guest||!s.on;
  $('tab-sala').setAttribute('aria-pressed',!c);$('tab-carton').setAttribute('aria-pressed',c);if(c)mine()}
 $('tab-sala').onclick=$('host').onclick=()=>{location.hash='sala';view()};$('tab-carton').onclick=()=>{location.hash='carton';view()};addEventListener('hashchange',view);
