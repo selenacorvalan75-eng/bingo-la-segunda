@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bingo La Segunda</title>
+<meta name="claude:search" content="Bingo tradicional de 90 bolillas para la reunión de fin de año de un equipo de diseño. Quien conduce saca bolillas a mano o en automático, los cartones se marcan solos y se puede cambiar entre cinco modos de juego. Incluye cartón para el celular y sorteo de brindis cruzado. Tarjetas blancas, rojo de marca y tipografía Sora, con modo oscuro.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+/* Tokens de Bioma Foundations, light y dark */
+:root{color-scheme:light dark;
+--base:light-dark(#f7f9fb,#14181e);--surface:light-dark(#fff,#20262d);--raised:light-dark(#fff,#2e353d);
+--brand:#e20039;--brand-hover:#b91f38;--brand-pressed:#8f0422;--brand-subtle:light-dark(#ffe9ea,#e2003929);--brand-subtler:light-dark(#fff6f7,#e2003914);
+--strong:light-dark(#14181e,#f7f9fb);--fg:light-dark(#2e353d,#d0d6db);--muted:light-dark(#68717e,#b2b8c0);--border:light-dark(#d0d6db,#ffffff1f);--hover:light-dark(#0000000a,#ffffff14);
+--sm:0 0 1px #14181e1f,0 1px 2px #14181e0f,0 2px 6px #14181e0f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--base);color:var(--fg);font:16px/24px Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{color:var(--strong);font-weight:700}h2{font-size:20px;line-height:28px}
+.wrap{max-width:1248px;margin:auto;padding-inline:16px}
+.block{background:var(--surface);border-radius:12px;box-shadow:var(--sm);padding:24px}
+button,input,textarea{font:700 16px/24px Sora,system-ui,sans-serif}
+button{min-height:48px;padding:8px 20px;border:1px solid var(--border);border-radius:8px;background:none;color:var(--strong);cursor:pointer}
+button:hover{background:var(--hover)}
+.cta{background:var(--brand);border-color:var(--brand);color:#fff}.cta:hover{background:var(--brand-hover)}.cta:active{background:var(--brand-pressed)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid light-dark(#2972c3,#5995dc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.muted{color:var(--muted);font-size:14px;line-height:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--surface);box-shadow:var(--sm)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-block:12px}
+h1{font-size:clamp(22px,3vw,32px);line-height:40px}
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--muted);border-radius:8px}
+.seg button{border:0;border-radius:4px;min-height:40px;padding:4px 14px;font-size:14px;color:var(--muted);flex:1 0 auto}
+.seg [aria-pressed=true]{background:light-dark(#3e4751,#f7f9fb);color:light-dark(#fff,#14181e)}
+main{padding-block:24px 48px}
+#modes{margin-bottom:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#modes .seg{flex-wrap:wrap}
+#stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+.left{background:var(--brand-subtler);text-align:center;display:flex;flex-direction:column;justify-content:center;border-radius:12px;padding:24px;box-shadow:var(--sm)}
+.globe{position:relative;width:min(100%,380px);margin:auto}.globe svg{display:block;width:100%}
+#ball{position:absolute;left:50%;top:43%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--brand);display:grid;place-items:center;box-shadow:inset -10px -12px 0 #b91f38}
+#bn{width:68%;aspect-ratio:1;border-radius:50%;background:#fff;color:#14181e;display:grid;place-items:center;font-weight:700;font-size:clamp(34px,6vw,64px);line-height:1}
+#ball.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:translate(-50%,40%) scale(.2) rotate(-200deg)}}
+#call{font-weight:700;font-size:clamp(20px,2.4vw,28px);line-height:1.3;color:var(--strong);margin:12px 0 4px}
+#prev5{margin-bottom:16px;min-height:20px}
+#ctl{justify-content:center}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+#board span{aspect-ratio:1.25;border-radius:8px;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);font-weight:600;font-size:clamp(13px,1.5vw,17px)}
+#board .on{background:var(--brand);border-color:var(--brand);color:#fff}
+#board .last{background:var(--strong);border-color:var(--strong);color:var(--surface)}
+.goal{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--border)}.goal b{color:var(--strong);flex:0 0 7.5em}
+.goal strong{color:var(--strong)}#count{margin:16px 0 12px}
+@media(max-width:680px){#stage{grid-template-columns:minmax(0,1fr)}.globe{width:min(100%,270px)}.block,.left{padding:16px}}
+</style>
+<div class="top"><div class="wrap"><h1>Bingo La Segunda</h1><div class="seg"><button id="tab-sala">Sala</button><button id="tab-carton">Mi cartón</button></div></div></div>
+
+<main id="sala" class="wrap">
+<section id="modes" class="block"><h2>Cómo jugamos</h2><div class="seg" id="mode"></div><p id="rule"></p></section>
+<section id="stage">
+<div class="left"><div class="globe">
+<svg viewBox="0 0 400 400" aria-hidden="true"><path d="M110 388 165 300h70l55 88z" fill="#e20039"/><path d="M235 300l55 88h-45l-35-88z" fill="#b91f38"/><circle cx="200" cy="172" r="164" fill="var(--surface)"/><g id="mini"></g><g fill="none" stroke="var(--strong)" stroke-width="4"><circle cx="200" cy="172" r="164"/><g opacity=".18"><ellipse cx="200" cy="172" rx="82" ry="164"/><ellipse cx="200" cy="172" rx="164" ry="66"/></g></g><path d="M364 172h22v46" fill="none" stroke="var(--strong)" stroke-width="9" stroke-linecap="round"/><circle cx="386" cy="222" r="11" fill="#e20039"/></svg>
+<div id="ball"><span id="bn"></span></div></div>
+<p id="call" aria-live="polite"></p><p id="prev5" class="muted"></p>
+<div class="row" id="ctl"><button class="cta" id="draw">Sacar bolilla</button><button id="auto" aria-pressed="false">Automático</button><button id="undo">Deshacer</button></div></div>
+<div class="block"><div id="board"></div><p id="count" class="muted"></p><div id="goals" aria-live="polite"></div></div>
+</section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;margin:32px 0 16px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--surface);border-radius:12px;box-shadow:var(--sm);padding:16px}
+.card.win{outline:2px solid var(--brand)}.card.out{opacity:.5}
+.card>div:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font-weight:700;color:var(--strong)}
+.card>div:first-child span+span{flex:none}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.grid>*{aspect-ratio:.86;min-height:0;padding:0;border:1px solid var(--border);border-radius:4px;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--strong)}
+.grid .no{background:var(--brand-subtle);border-color:transparent}
+.grid .on{background:var(--brand);border-color:var(--brand);color:#fff}
+#foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+textarea,input{width:100%;font-weight:400;border:1px solid var(--muted);border-radius:8px;padding:10px 12px;background:var(--surface);color:var(--strong)}
+label{font-weight:600;font-size:14px;color:var(--strong);display:block;margin-bottom:4px}
+#chain{list-style:none;margin:16px 0 0;padding:0}#chain li{padding:10px 0;border-top:1px solid var(--border);color:var(--strong);font-weight:600}
+@media(max-width:680px){#foot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="head"><h2>Cartones en juego</h2><p class="muted" id="hint"></p></div>
+<div id="cards"></div>
+<section id="foot">
+<div class="block"><h2>Equipo</h2><p class="muted" style="margin:4px 0 16px">El orden de la lista define el número de cartón. Hasta 40 personas.</p><label for="names">Un nombre por línea</label><textarea id="names" rows="8"></textarea><div style="margin-top:16px"><button id="reset">Partida nueva</button></div></div>
+<div class="block"><h2>Brindis cruzado</h2><p style="margin:4px 0 16px">Para cerrar: cada persona brinda por la siguiente en 30 segundos, con algo concreto que hizo este año.</p><button id="toast" class="cta">Sortear el brindis</button><ol id="chain"></ol></div>
+</section>
+</main>
+
+<style>
+#carton{max-width:680px}#carton .card{margin:16px 0}#no{width:96px;text-align:center}
+#mine>*{font-size:clamp(15px,4.4vw,24px);aspect-ratio:.72}
+</style>
+<main id="carton" class="wrap" hidden>
+<label for="no">Número de cartón (el que te tocó en la sala)</label>
+<div class="row"><button id="prev" aria-label="Cartón anterior">−</button><input id="no" type="number" min="1" max="40"><button id="nxt" aria-label="Cartón siguiente">+</button></div>
+<div class="card"><div hidden></div><div class="grid" id="mine"></div></div>
+<h2 id="mymsg" aria-live="polite" style="margin-bottom:16px"></h2>
+<button id="clear">Borrar mis marcas</button>
+</main>
+
+<style>
+dialog{border:0;border-radius:16px;padding:32px;width:min(480px,calc(100% - 32px));background:var(--raised);color:var(--fg);text-align:center;box-shadow:0 0 1px #14181e1f,0 8px 16px #14181e1f,0 24px 48px #14181e1f;overflow:hidden}
+dialog::backdrop{background:#14181e99}
+dialog h2{font-size:40px;line-height:48px;color:light-dark(#e20039,#fff)}dialog p{font-size:20px;line-height:28px;margin:12px 0 24px;color:var(--strong)}
+#conf i{position:absolute;top:-16px;width:9px;height:14px;animation:fall 2.4s linear infinite}
+@keyframes fall{to{transform:translateY(420px) rotate(600deg)}}
+@media (prefers-reduced-motion:reduce){#conf{display:none}}
+</style>
+<dialog id="win" aria-labelledby="wt"><div id="conf" aria-hidden="true"></div><h2 id="wt"></h2><p id="wp"></p><button class="cta" id="wok">Seguimos</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CALLS='El agua|El niño|San Cono|La cama|El gato|El perro|La suerte|El incendio|El arroyo|La leche|Los palitos|El soldado|La yeta|El borracho|La niña bonita|El anillo|La desgracia|La sangre|El pescado|La fiesta|La mujer|El loco|El cocinero|El caballo|La gallina|La misa|El peine|El cerro|San Pedro|Santa Rosa|La luz|El dinero|Cristo|La cabeza|El pajarito|La manteca|El dentista|Las piedras|La lluvia|El cura|El cuchillo|Las zapatillas|El balcón|La cárcel|El vino|Los tomates|El muerto|El muerto que habla|La carne|El pan|El serrucho|Madre e hijo|El barco|La vaca|La música|La caída|El jorobado|El ahogado|Las plantas|La Virgen|El brindis|La inundación|El casamiento|El llanto|El cazador|Las lombrices|La mordida|Los sobrinos|El pan dulce|El sueño|La sidra|La sorpresa|El hospital|El turrón|Los payasos|Las llamas|Las piernas|El arbolito|El ladrón|La bocha|Las flores|La pelea|El mal tiempo|La iglesia|La linterna|El humo|Los piojos|El Papa|La rata|El miedo'.split('|');
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+// cartón clásico: 3 filas x 9 columnas, 5 números por fila; siempre igual para el mismo número
+const memo={},card=k=>memo[k]??=(()=>{let x=k*7919+2027;const r=()=>{x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const pick=(a,n)=>{a=[...a];const o=[];while(o.length<n)o.push(a.splice(Math.floor(r()*a.length),1)[0]);return o};
+ let m;do m=[0,1,2].map(()=>pick([0,1,2,3,4,5,6,7,8],5));while(![0,1,2,3,4,5,6,7,8].every(c=>m.some(f=>f.includes(c))));
+ const g=m.map(()=>Array(9).fill(0));
+ for(let c=0;c<9;c++){const fs=[0,1,2].filter(f=>m[f].includes(c)),lo=c?c*10:1,hi=c===8?90:c*10+9,ns=pick(Array.from({length:hi-lo+1},(_,i)=>lo+i),fs.length).sort((a,b)=>a-b);fs.forEach((f,i)=>g[f][c]=ns[i])}
+ const rows=g.map(f=>f.filter(Boolean));return{g,rows,all:rows.flat(),esq:[rows[0][0],rows[0][4],rows[2][0],rows[2][4]]}})();
+const T={linea:c=>c.rows,esq:c=>[c.esq],bingo:c=>[c.all]};
+const L=['linea','Línea','first'],B=['bingo','Bingo','first'];
+const MODES={
+trad:['Tradicional','Gana línea quien completa primero una fila de 5. Gana bingo quien completa primero los 15 números.',[L,B]],
+esq:['Cuatro esquinas','Se juega primero por las cuatro esquinas: el primer y el último número de la fila de arriba y de la de abajo. Después, bingo.',[['esq','Esquinas','first'],B]],
+rap:['Relámpago','Solo línea. Dura pocos minutos, así que da para jugar varias rondas con premios chicos.',[L]],
+ult:['Último en pie','Al revés: quien completa una línea queda afuera. Gana la última persona que siga jugando.',[['linea','Último en pie','last']]],
+seg:['Gana el segundo','El premio de línea y el de bingo son para quien completa después del primero.',[['linea','Línea','second'],['bingo','Bingo','second']]]};
+const fresh=(names,mode)=>({names,mode,out:[],chain:[],ex:false});
+let s=fresh(['Ana','Beto','Caro','Dani','Eli','Fede'],'trad');s.ex=true;
+let me={no:1,marks:{}},timer=0;
+const save=()=>{try{localStorage.setItem('bingo3',JSON.stringify({s,me}))}catch{}};
+// todo sale del orden de las bolillas, así deshacer o cambiar de modo siempre da bien
+function result([g,,rule]){
+ const at={};s.out.forEach((n,i)=>at[n]=i+1);
+ const hits=s.names.map((_,p)=>({p,t:Math.min(...T[g](card(p+1)).map(a=>Math.max(...a.map(n=>at[n]||Infinity))))})).filter(h=>h.t<Infinity).sort((a,b)=>a.t-b.t);
+ if(!hits.length)return{hits};
+ const grp=t=>hits.filter(h=>h.t===t);
+ if(rule==='first')return{hits,win:grp(hits[0].t)};
+ if(rule==='last'){const alive=s.names.length-hits.length;return alive>1?{hits}:alive?{hits,win:s.names.map((_,p)=>({p})).filter(x=>!hits.some(h=>h.p===x.p))}:{hits,win:grp(hits.at(-1).t)}}
+ const f=grp(hits[0].t);if(f.length>1)return{hits,win:f};
+ const r=hits.find(h=>h.t>hits[0].t);return{hits,first:f[0],win:r&&grp(r.t)}}
+const goals=()=>MODES[s.mode][2];
+const over=()=>goals().every(g=>result(g).win);
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
+const who=w=>join(w.map(x=>s.names[x.p]));
+function draw(pop){
+ const h=new Set(s.out),last=s.out.at(-1),M=MODES[s.mode],fin=over();
+ $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.mode));$('rule').textContent=M[1];
+ $('bn').textContent=last||'';$('call').textContent=last?CALLS[last-1]:'¿Cartones listos?';
+ $('prev5').textContent=s.out.length>1?'Anteriores: '+s.out.slice(-6,-1).reverse().join(', '):'';
+ if(pop){$('ball').classList.remove('pop');void $('ball').offsetWidth;$('ball').classList.add('pop')}
+ $('board').innerHTML=Array.from({length:90},(_,i)=>`<span class="${i+1===last?'last':h.has(i+1)?'on':''}">${i+1}</span>`).join('');
+ $('draw').disabled=$('auto').disabled=s.names.length<2||fin||h.size>89;$('undo').disabled=!s.out.length;
+ $('count').textContent=s.names.length<2?'Sumá al menos dos personas para jugar.':fin?`Partida terminada con ${s.out.length} bolillas.`:`Salieron ${s.out.length} de 90 bolillas.`;
+ $('goals').innerHTML=goals().map(g=>{const r=result(g);let t;
+  if(r.win)t=`<strong>${r.win.length>1?'Empate: ':'¡Ganó '}${esc(who(r.win))}${r.win.length>1?', comparten el premio':'!'}</strong>`;
+  else if(g[2]==='last')t=r.hits.length?`Afuera: ${esc(who(r.hits))}`:'Siguen todos en juego';
+  else t=r.first?`${esc(s.names[r.first.p])} completó primero, falta el segundo`:'Todavía nadie';
+  return`<div class="goal"><b>${g[1]}</b><span>${t}</span></div>`}).join('');
+ $('hint').textContent=(s.ex?'Nombres de ejemplo: cambialos abajo. ':'')+'Se marcan solos.';
+ const last_=goals()[0][2]==='last',R=goals().map(result),outs=last_?R[0].hits.map(x=>x.p):[],wins=R.flatMap(r=>r.win||[]).map(x=>x.p);
+ $('cards').innerHTML=s.names.map((n,p)=>{const c=card(p+1),f=c.all.filter(v=>!h.has(v)).length,w=wins.includes(p),o=!w&&outs.includes(p);
+  return`<article class="card ${w?'win':o?'out':''}"><div><span>${esc(n)}, cartón ${p+1}</span><span class="muted">${w?'Ganó':o?'Afuera':'Faltan '+f}</span></div><div class="grid">${c.g.flat().map(v=>`<span class="${!v?'no':h.has(v)?'on':''}">${v||''}</span>`).join('')}</div></article>`}).join('');
+ $('chain').innerHTML=s.chain.map((n,i)=>`<li>${esc(n)} brinda por ${esc(s.chain[(i+1)%s.chain.length])}</li>`).join('');$('toast').disabled=s.names.length<2;
+ if(fin)stop();save()}
+function stop(){clearInterval(timer);timer=0;$('auto').textContent='Automático';$('auto').setAttribute('aria-pressed',false)}
+function next(){
+ if($('draw').disabled||$('win').open)return;
+ const before=goals().map(g=>!!result(g).win),rest=Array.from({length:90},(_,i)=>i+1).filter(n=>!s.out.includes(n));
+ s.out.push(rest[Math.floor(Math.random()*rest.length)]);draw(true);
+ const now=goals().map((g,i)=>[g,result(g).win,before[i]]).filter(x=>x[1]&&!x[2]);
+ if(now.length){stop();$('wt').textContent=now.map(([g])=>g[0]==='esq'?'¡Cuatro esquinas!':g[2]==='last'?'¡Último en pie!':'¡'+g[1]+'!').join(' ');
+  $('wp').textContent=[...new Set(now.map(([,w])=>who(w)+(w.length>1?' comparten el premio':', cartón '+(w[0].p+1))))].join('. ');
+  $('wok').textContent=over()?'Terminar':'Seguimos';setTimeout(()=>{if(!$('win').open&&!$('sala').hidden)$('win').showModal()},700)}}
+$('mode').innerHTML=Object.entries(MODES).map(([k,m])=>`<button data-m="${k}">${m[0]}</button>`).join('');
+$('mode').onclick=e=>{const m=e.target.dataset.m;if(m){stop();s.mode=m;draw()}};
+$('draw').onclick=next;$('wok').onclick=()=>$('win').close();
+$('auto').onclick=()=>{if(timer)return stop();$('auto').textContent='Pausar';$('auto').setAttribute('aria-pressed',true);timer=setInterval(next,6000);next()};
+$('undo').onclick=()=>{stop();s.out.pop();draw()};
+$('names').oninput=()=>{stop();s.names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,40);s.ex=false;s.chain=[];draw()};
+let arm=0;$('reset').onclick=()=>{if(s.out.length&&!arm){$('reset').textContent='¿Seguro? Tocá otra vez';arm=setTimeout(()=>{arm=0;$('reset').textContent='Partida nueva'},3000);return}
+ clearTimeout(arm);arm=0;$('reset').textContent='Partida nueva';stop();s.out=[];s.chain=[];draw()};
+$('toast').onclick=()=>{s.chain=shuf(s.names);draw()};
+$('conf').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${i*4.6}%;background:${['#e20039','#2972c3','#ffb8bd','#c4860a'][i%4]};animation-delay:-${(i*.37)%2.4}s"></i>`).join('');
+function mine(){const m=new Set(me.marks[me.no]||[]),c=card(me.no),ok=a=>a.every(v=>m.has(v));if(document.activeElement!==$('no'))$('no').value=me.no;
+ $('mine').innerHTML=c.g.flat().map(v=>v?`<button data-n="${v}" aria-pressed="${m.has(v)}" class="${m.has(v)?'on':''}">${v}</button>`:'<span class="no"></span>').join('');
+ $('mymsg').textContent=ok(c.all)?'¡Bingo! Cantalo fuerte.':c.rows.some(ok)?'¡Tenés línea!':ok(c.esq)?'¡Tenés las cuatro esquinas!':'Tocá cada número cuando lo canten.';save()}
+const setNo=n=>{me.no=Math.min(40,Math.max(1,Math.round(n)||1));mine()};
+$('mine').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;const m=new Set(me.marks[me.no]||[]);m.has(n)?m.delete(n):m.add(n);me.marks[me.no]=[...m];mine();$('mine').querySelector(`[data-n="${n}"]`).focus()};
+$('no').oninput=()=>{if($('no').value)setNo(+$('no').value)};$('no').onblur=()=>{$('no').value=me.no};
+$('prev').onclick=()=>setNo(me.no-1);$('nxt').onclick=()=>setNo(me.no+1);$('clear').onclick=()=>{me.marks[me.no]=[];mine()};
+function view(){const c=location.hash==='#carton';if(c)stop();$('sala').hidden=c;$('carton').hidden=!c;$('tab-sala').setAttribute('aria-pressed',!c);$('tab-carton').setAttribute('aria-pressed',c)}
+$('tab-sala').onclick=()=>{location.hash='sala';view()};$('tab-carton').onclick=()=>{location.hash='carton';view()};addEventListener('hashchange',view);
+$('mini').innerHTML=[[90,235],[130,275],[180,300],[232,296],[280,268],[312,225],[68,190],[110,190],[290,185],[335,180],[150,240],[255,240],[205,262]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="24" fill="${['#e20039','#ffb8bd','#3e4751'][i%3]}"/><circle cx="${x-6}" cy="${y-7}" r="8" fill="#fff" opacity=".6"/>`).join('');
+function start(d){const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{}};const o=d?.s?d:get('bingo3')||get('bingo2');
+ if(o?.s?.names){if(MODES[o.s.mode]){s=o.s;me=o.me||me}else{s.names=o.s.names;s.ex=!!o.s.ex}} // de la versión anterior se conserva el equipo
+ $('names').value=s.names.join('\n');draw();mine();view()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s,me}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
