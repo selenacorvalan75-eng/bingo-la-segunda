@@ -55,7 +55,7 @@ main{padding-block:24px 48px}
 .goal strong{color:var(--strong)}#count{margin:16px 0 12px}
 @media(max-width:680px){#stage{grid-template-columns:minmax(0,1fr)}.globe{width:min(100%,270px)}.block,.left{padding:16px}}
 </style>
-<div class="top"><div class="wrap"><h1>Bingo La Segunda</h1><div class="seg"><button id="tab-sala">Sala</button><button id="tab-carton">Mi cartón</button></div></div></div>
+<div class="top"><div class="wrap"><h1>Bingo La Segunda</h1><div class="row"><button id="nueva" style="min-height:48px;font-size:14px">Partida nueva</button><div class="seg"><button id="tab-sala">Sala</button><button id="tab-carton">Mi cartón</button></div></div></div></div>
 
 <style>
 #setup{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--base);display:grid;align-items:center;justify-items:center;padding:32px 16px}
@@ -366,6 +366,7 @@ $('add').onsubmit=e=>{e.preventDefault();const f=$('who1'),n0=crew.length;let ms
 $('who1').onpaste=e=>{const t=e.clipboardData.getData('text');if(/\n/.test(t.trim())){e.preventDefault();$('who1').value=t.trim().replace(/[\r\n]+/g,', ');$('add').requestSubmit()}};
 $('crew').onclick=e=>{const i=e.target.dataset.i;if(i){crew.splice(i,1);crewDraw(99);$('who1').focus()}};
 $('back').onclick=$('begin').onclick=()=>{open=false;view();scrollTo(0,0)};
+$('nueva').onclick=()=>{location.hash='sala';crew=[...s.names];show(0);crewDraw(99);$('go').focus({preventScroll:true})};
 $('edit').onclick=()=>{crew=[...s.names];show(1);crewDraw(99)};$('invite').onclick=()=>{show(3);qr()};
 $('deal').onclick=()=>{s=fresh([...crew],s.mode);s.seed=1+Math.floor(Math.random()*99999);s.on=true;draw();step(2);
  $('fly').innerHTML=s.names.map((n,p)=>'<div class="dc"><div class="in"><div class="bk"></div><div class="ft"><b>'+esc(n)+'</b><div class="pt">'+deck(s,p).g.flat().map(v=>'<i class="'+(v?'f':'')+'"></i>').join('')+'</div></div></div></div>').join('');
@@ -396,7 +397,7 @@ $('swap').onclick=()=>{delete me.who[enc(src())];saveMe();mine()};
 $('mine').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;$('mine').classList.remove('deal');const k=mk(),m=new Set(me.marks[k]||[]),g=$('mymsg'),a=g.textContent;m.has(n)?m.delete(n):m.add(n);me.marks[k]=[...m];mine(n);g.classList.remove('new');if(m.has(n)&&g.textContent!==a&&g.textContent[0]==='¡'){void g.offsetWidth;g.classList.add('new');if(!sec())party()}$('mine').querySelector('[data-n="'+n+'"]').focus()};
 $('clear').onclick=()=>{me.marks[mk()]=[];mine()};
 function view(){const h=location.hash,c=h.startsWith('#carton');guest=h.startsWith('#carton=')?dec(h.slice(8).split('.')[0]):null;if(guest)guest.sec=h.endsWith('.2');if(c){stop();if(cancel())draw()}
- const set=!c&&(open||!s.on);$('setup').hidden=!set;$('sala').hidden=c||set;$('carton').hidden=!c;document.querySelector('.top').hidden=set;document.querySelector('.top .seg').hidden=!!guest||!s.on;
+ const set=!c&&(open||!s.on);$('setup').hidden=!set;$('sala').hidden=c||set;$('carton').hidden=!c;document.querySelector('.top').hidden=set;$('nueva').hidden=document.querySelector('.top .seg').hidden=!!guest||!s.on;
  $('tab-sala').setAttribute('aria-pressed',!c);$('tab-carton').setAttribute('aria-pressed',c);if(c)mine()}
 $('tab-sala').onclick=$('host').onclick=()=>{location.hash='sala';view()};$('tab-carton').onclick=()=>{location.hash='carton';view()};addEventListener('hashchange',view);
 function start(d){const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{}};const o=d?.s?d:get('bingo3')||get('bingo2'),y=get('bingo-yo');if(y&&y.who)me=y;
